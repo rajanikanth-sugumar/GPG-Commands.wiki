@@ -1,0 +1,12 @@
+Welcome to the **GPG-Commands** wiki!
+
+gpg --show-keys --with-fingerprint key.asc
+gpg --import key.asc
+gpg --verify clamav-1.0.0.linux.x86_64.deb.sig clamav-1.0.0.linux.x86_64.deb
+
+
+gpg --gen-key
+gpg --list-sigs
+gpg --list-keys
+
+
