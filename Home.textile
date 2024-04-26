@@ -1,5 +1,69 @@
 Welcome to the **GPG-Commands** wiki!
 
+To list all supported encryption algorithms in GPG, you can use the following command:
+gpg --version
+
+
+Symmetric Cipher to Encrypt
+
+* gpg --symmetric --cipher-algo AES256 file.txt
+* gpg --output file.gpg --symmetric file.txt
+* gpg --symmetric --cipher-algo Blowfish file.txt
+
+to Decrypt
+
+* gpg -o original_file.txt -d file.txt.gpg
+* gpg --output original_file.txt --decrypt file.txt.gpg
+* gpg --decrypt te.txt.gpg
+* gpg -d te.txt.gpg
+
+Symmetric Encryption and Decryption:
+
+Symmetric Encryption:
+To encrypt a file symmetrically (using the same passphrase for encryption and decryption), you can use the following command:
+
+gpg --output encrypted_file.gpg --symmetric --cipher-algo AES256 original_file.txt
+
+Replace original_file.txt with the actual name of your file. This will create an encrypted file named encrypted_file.gpg.
+
+Symmetric Decryption:
+To decrypt the symmetrically encrypted file, use the following command:
+
+gpg -o decrypted_file.txt -d encrypted_file.gpg
+
+This will prompt you to enter the passphrase used during encryption. If the correct passphrase is provided, the original data will be stored in decrypted_file.txt.
+
+
+
+Asymmetric Encryption and Decryption:
+
+Asymmetric Encryption:
+First, ensure you have the recipient’s public key. You can check by running:
+
+gpg --list-keys
+
+To encrypt a file for a specific recipient (using their public key), use either their key ID or their user name:
+
+gpg -e -r key-id|name original_file.txt
+
+For example:
+gpg -e -r Tutonics original_file.txt
+
+This will create an encrypted file named original_file.txt.gpg.
+
+
+Asymmetric Decryption:
+The recipient (owner of the private key) can decrypt the file using:
+
+gpg -o decrypted_file.txt -d original_file.txt.gpg
+
+You’ll be prompted to enter the passphrase for your private key. If correct, the original data will be stored in decrypted_file.txt.
+
+Remember that asymmetric encryption involves using a public/private key pair, while symmetric encryption uses the same passphrase for both encryption and decryption.
+
+
+Miscellaneous
+
 gpg --show-keys --with-fingerprint key.asc
 gpg --import key.asc
 gpg --verify clamav-1.0.0.linux.x86_64.deb.sig clamav-1.0.0.linux.x86_64.deb
@@ -8,5 +72,4 @@ gpg --verify clamav-1.0.0.linux.x86_64.deb.sig clamav-1.0.0.linux.x86_64.deb
 gpg --gen-key
 gpg --list-sigs
 gpg --list-keys
-
 
